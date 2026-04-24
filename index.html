@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Güvenli Deney AR: Suyun Elektrolizi</title>
+  
+  <!-- A-Frame ve AR.js Kütüphaneleri -->
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    #ui-container {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      padding: 15px 25px;
+      border-radius: 12px;
+      text-align: center;
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+      border: 2px solid #2196F3;
+      width: 85%;
+      max-width: 450px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.3rem;
+      color: #1976D2;
+    }
+    p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #424242;
+      line-height: 1.5;
+    }
+    .badge {
+      background: #E3F2FD;
+      color: #1976D2;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    .instruction {
+      font-weight: bold;
+      color: #D32F2F;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Kullanıcı Bilgilendirme Ekranı -->
+  <div id="ui-container">
+    <h1><span class="badge">AR Web</span> Güvenli Deney</h1>
+    <p>Kameranızı <span class="instruction">Hiro marker</span>'a doğru tutun.<br>Suyun Elektrolizini (H₂O → H₂ + O₂) izleyin!</p>
+  </div>
+
+  <!-- AR Sahnesi Başlangıcı -->
+  <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
+    
+    <!-- Işıklandırma -->
+    <a-light type="ambient" color="#ffffff" intensity="0.6"></a-light>
+    <a-light type="directional" color="#ffffff" intensity="0.8" position="-1 2 1"></a-light>
+
+    <!-- Hiro İşaretçisi (Marker) -->
+    <a-marker preset="hiro">
+      
+      <!-- Ana Animasyon Grubu (Marker'ın biraz üzerinde duracak) -->
+      <a-entity position="0 0.5 0">
+        
+        <!-- Üst Başlıklar (Değişen Formüller) -->
+        <a-text value="2H2O (Su)" position="0 1.2 0" color="#1976D2" scale="0.8 0.8 0.8" align="center"
+                animation="property: opacity; from: 1; to: 0; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-text>
+        
+        <a-text value="2H2 + O2 (Hidrojen ve Oksijen)" position="0 1.2 0" color="#D32F2F" scale="0.7 0.7 0.7" align="center" opacity="0"
+                animation="property: opacity; from: 0; to: 1; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-text>
+
+        <!-- 1. Su Molekülü Grubu -->
+        <a-entity position="-0.6 0 0">
+          <!-- Oksijen Atomu (Kırmızı) -->
+          <a-sphere radius="0.3" color="#F44336" material="roughness: 0.3; metalness: 0.1"
+                    animation="property: position; from: 0 0 0; to: 0.45 0.8 -0.5; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-sphere>
+          
+          <!-- Hidrojen Atomu 1 (Mavi) -->
+          <a-sphere radius="0.15" color="#2196F3" material="roughness: 0.3; metalness: 0.1" position="-0.25 -0.25 0"
+                    animation="property: position; to: -0.4 0.2 0.5; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-sphere>
+          
+          <!-- Hidrojen Atomu 2 (Mavi) -->
+          <a-sphere radius="0.15" color="#2196F3" material="roughness: 0.3; metalness: 0.1" position="0.25 -0.25 0"
+                    animation="property: position; to: -0.1 0.2 0.5; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-sphere>
+        </a-entity>
+
+        <!-- 2. Su Molekülü Grubu -->
+        <a-entity position="0.6 0 0">
+          <!-- Oksijen Atomu (Kırmızı) -->
+          <a-sphere radius="0.3" color="#F44336" material="roughness: 0.3; metalness: 0.1"
+                    animation="property: position; from: 0 0 0; to: -0.45 0.8 -0.5; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-sphere>
+          
+          <!-- Hidrojen Atomu 3 (Mavi) -->
+          <a-sphere radius="0.15" color="#2196F3" material="roughness: 0.3; metalness: 0.1" position="-0.25 -0.25 0"
+                    animation="property: position; to: 0.1 0.2 0.5; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-sphere>
+          
+          <!-- Hidrojen Atomu 4 (Mavi) -->
+          <a-sphere radius="0.15" color="#2196F3" material="roughness: 0.3; metalness: 0.1" position="0.25 -0.25 0"
+                    animation="property: position; to: 0.4 0.2 0.5; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-sphere>
+        </a-entity>
+
+        <!-- Atom İsim Etiketleri (Ayrıştıktan sonra belirir) -->
+        <!-- Oksijen Molekülü Etiketi -->
+        <a-text value="Oksijen (O2)" position="0 1.5 -0.5" color="#F44336" scale="0.4 0.4 0.4" align="center" opacity="0"
+                animation="property: opacity; from: 0; to: 1; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-text>
+        
+        <!-- Hidrojen Molekülleri Etiketi -->
+        <a-text value="Hidrojen (H2)" position="-0.5 -0.2 0.5" color="#2196F3" scale="0.3 0.3 0.3" align="center" opacity="0"
+                animation="property: opacity; from: 0; to: 1; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-text>
+        <a-text value="Hidrojen (H2)" position="0.5 -0.2 0.5" color="#2196F3" scale="0.3 0.3 0.3" align="center" opacity="0"
+                animation="property: opacity; from: 0; to: 1; dur: 4000; dir: alternate; loop: true; easing: easeInOutQuad"></a-text>
+
+      </a-entity>
+    </a-marker>
+
+    <!-- AR Kamerası -->
+    <a-entity camera></a-entity>
+    
+  </a-scene>
+</body>
+</html>
